@@ -11,7 +11,7 @@ from matplotlib.patches import FancyBboxPatch
 
 HERE = Path(__file__).resolve().parent
 R = HERE / "results" / "v5"
-OUT = HERE / "figures"
+OUT = HERE.parent / "blogpost" / "assets"
 OUT.mkdir(exist_ok=True)
 
 INK, MUTED, GRID = "#191919", "#666666", "#e4e2dd"

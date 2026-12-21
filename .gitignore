@@ -1,5 +1,4 @@
 __pycache__/
 .env
-results/
-figures/
-report-v5.html
+scripts/results/
+scripts/report-v5.html
