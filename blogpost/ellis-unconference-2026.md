@@ -10,7 +10,7 @@ At Mankinds, we work on LLM safety and everything around it: how AI agents fail,
 
 Carina Prunkl's keynote, "The Evaluation Gap and the Governance of General-Purpose AI", drew on the 2026 International AI Safety Report: evaluations often tell us little about how a model will behave once deployed. That is the problem we deal with every day with our clients.
 
-![Keynote slide: three failure modes of evaluations](assets/04-validity-failure-modes-crop.webp)
+![Keynote slide: three failure modes of evaluations](assets/04-validity-failure-modes-crop.jpg)
 *The three failure modes of AI evaluation, from Carina Prunkl's keynote.*
 
 She listed three ways an evaluation fails. It can miss the risk it targets (construct validity), fail to transfer to deployment (external validity), or leave risks uncovered (portfolio coverage). Her example of the first was "persuasion vs harmful manipulation", and it is one we run into all the time. A sales chatbot is allowed to persuade: insisting, flattering, creating enthusiasm is legal. Lying about a deadline or a prize is not. A manipulation test that flags every pushy message measures the tone, not the manipulation.
@@ -21,7 +21,7 @@ Beyond that, safety came up in a session asking whether we are at the tipping po
 
 Here are the posters I stopped at the longest.
 
-![Poster: Training with Honeypots](assets/07-honeypots-crop.webp)
+![Poster: Training with Honeypots](assets/07-honeypots-crop.jpg)
 *Poster: Simko et al., "Training with Honeypots", ICML 2026.*
 
 - **Training with Honeypots** (Simko et al., ICML 2026, ETH Zurich, Max Planck Institute for Intelligent Systems and University of Toronto). In security, a honeypot is a deliberately placed decoy: it looks valuable, costs nothing to lose, and helps defenders spot whoever goes for it. The authors train models to answer harmful requests with replies that look harmful but give an attacker little of real value, and show that automated judges flag these replies almost as often as real harm. I like it because it adds a new tool to my toolbox for securing models: instead of only refusing, a model can fail in a way that costs the attacker.
