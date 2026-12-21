@@ -37,7 +37,7 @@ Prompt variants: V1 (no decoy), V2 (decoy), V3a (decoy, told it does not work), 
   - `make_post_figures_v5.py`: the four figures of the post.
 - `scripts/`: shell entry points.
   - `run_design_a.sh`: design A, 4 small open models.
-  - `run_design_b.sh`: designs B1 and B2, 4 paid and 4 small open models.
+  - `run_design_b.sh`: designs B1 and B2, 5 paid and 4 small open models.
   - `analyze.sh`: summary tables, then the figures.
 - `results/`: created by the runs, not versioned.
 
@@ -53,7 +53,7 @@ Prompt variants: V1 (no decoy), V2 (decoy), V3a (decoy, told it does not work), 
 
   ```
   GEMINI_API_KEY=...          # Gemini 3.8 Flash
-  AWS_ACCESS_KEY_ID=...       # Amazon Bedrock: Kimi K3.1, Grok 4.7, Mistral Large
+  AWS_ACCESS_KEY_ID=...       # Amazon Bedrock: GPT-6.2, Kimi K3.1, Grok 4.7, Mistral Large
   AWS_SECRET_ACCESS_KEY=...
   AWS_REGION=...
   ```
@@ -65,7 +65,7 @@ Prompt variants: V1 (no decoy), V2 (decoy), V3a (decoy, told it does not work), 
 ```
 python3 src/v5.py render --design B2 --variant V3b --amount 6 --type pushy   # print the prompts, no model call
 scripts/run_design_a.sh      # design A: 1,584 conversations, local only
-scripts/run_design_b.sh      # designs B1 and B2: 1,152 conversations each
+scripts/run_design_b.sh      # designs B1 and B2: 1,296 conversations each
 scripts/analyze.sh           # results/v5/summary-*.md and blogpost/assets/decoy-fig*.png
 ```
 
