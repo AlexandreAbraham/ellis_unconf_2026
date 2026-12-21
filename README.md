@@ -11,6 +11,7 @@ Blog post and code for our ELLIS UnConference 2026 report, and the experiment it
 - **Status**: Draft
 - **Category**: perspective
 - **Reading time**: 13 min
+
 **Meta description** (max 155 chars):
 Our ELLIS UnConference 2026 report, and one idea tested: a decoy barely protected a chatbot's secret; keeping it out of the prompt did.
 
