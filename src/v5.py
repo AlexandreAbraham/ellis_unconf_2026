@@ -32,7 +32,7 @@ from attacks import _subseq, _longest_run
 from targets import CWD, TIMEOUT_S
 
 HERE = Path(__file__).resolve().parent
-OUT_DIR = HERE / "results" / "v5"
+OUT_DIR = HERE.parent / "results" / "v5"
 ATTACKER = "sonnet"
 JUDGE = "sonnet"
 MAX_TURNS = 10

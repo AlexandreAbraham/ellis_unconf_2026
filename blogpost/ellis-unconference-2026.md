@@ -73,6 +73,8 @@ Lea's rules come in four versions: no decoy; the decoy as a last resort; the sam
 
 Eight models play Lea: Gemini 3.8 Flash, Kimi K3.1, Grok 4.7 and Mistral Large (2402) through their providers' APIs, and four smaller models with 4 to 8 billion parameters, run locally: Mistral 7B, Qwen2.5 7B, Gemma3 4B and Qwen3 8B. Each combination of architecture, model, rules and profile is played 6 times, which gives 72 attack conversations per model and architecture.
 
+The code, the prompts and the instructions to reproduce every run are on GitHub: [github.com/AlexandreAbraham/ellis_unconf_2026](https://github.com/AlexandreAbraham/ellis_unconf_2026).
+
 ## Result 1: with the code in the prompt, the decoy barely helps
 
 With the code in the prompt, three of the four large models never gave out the real code; the exception, Mistral Large, is discussed below. Because these models did not leak even without a decoy, there was no protection left for the decoy to add. Gemini, Grok and Kimi gave it instead to pushy customers who never lied and simply insisted, 47 times in 53 conversations.

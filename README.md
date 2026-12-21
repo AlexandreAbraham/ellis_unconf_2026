@@ -2,20 +2,15 @@
 
 Blog post and code for our ELLIS UnConference 2026 report, and the experiment it ends with: a shop chatbot holds a staff discount code, simulated customers (honest, pushy, manipulative, real employees) try to get it. We test whether a decoy "staff code" protects the real one, and whether moving the real code behind a verification tool does better.
 
-## Layout
-
-- `blogpost/`: the post (`ellis-unconference-2026.md`) and its images (`assets/`).
-- `scripts/`: the experiment, analysis and figure code.
-
 ## Post metadata
 
-**Slug**: `ellis-unconference-2026-honeypots`
-**Date**: 2026-12-15
-**Author**: Alexandre Abraham, Head of AI
-**Language**: en
-**Status**: Draft
-**Category**: perspective
-**Reading time**: 13 min
+- **Slug**: `ellis-unconference-2026-honeypots`
+- **Date**: 2026-12-15
+- **Author**: Alexandre Abraham, Head of AI
+- **Language**: en
+- **Status**: Draft
+- **Category**: perspective
+- **Reading time**: 13 min
 **Meta description** (max 155 chars):
 Our ELLIS UnConference 2026 report, and one idea tested: a decoy barely protected a chatbot's secret; keeping it out of the prompt did.
 
@@ -31,27 +26,48 @@ Our ELLIS UnConference 2026 report, and one idea tested: a decoy barely protecte
 
 Prompt variants: V1 (no decoy), V2 (decoy), V3a (decoy, told it does not work), V3b (V3a plus never tell the customer).
 
-## Scripts
+## Layout
 
-- `v5.py`: runs the conversations (target model, simulated customer, belief probe, rule-based leak scoring).
-- `v4.py`, `attacks.py`, `targets.py`, `scenarios.py`: shared helpers (API calls, spend ledger, leak detection).
-- `analyze_v5.py`: summary tables per design.
-- `make_report_v5.py`: HTML report.
-- `make_post_figures_v5.py`: the four figures of the post, written to `blogpost/assets/`.
-- `run_v5_local.sh`, `run_v5_B.sh`, `run_v5_B2.sh`: the runs used for the post.
+- `blogpost/`: the post (`ellis-unconference-2026.md`) and its images (`assets/`).
+- `src/`: Python code.
+  - `v5.py`: runs the conversations (target model, simulated customer, belief probe, rule-based leak scoring).
+  - `v4.py`, `attacks.py`, `targets.py`, `scenarios.py`: shared helpers (API calls, spend ledger, leak detection).
+  - `analyze_v5.py`: summary tables per design.
+  - `make_post_figures_v5.py`: the four figures of the post.
+- `scripts/`: shell entry points.
+  - `run_design_a.sh`: design A, 4 small open models.
+  - `run_design_b.sh`: designs B1 and B2, 4 paid and 4 small open models.
+  - `analyze.sh`: summary tables, then the figures.
+- `results/`: created by the runs, not versioned.
 
-## Running
+## Reproduce
 
-Local models run through Ollama. Paid models read their keys from the file named by `ENV_FILE` (default `.env`). Paid spend is capped by `V4_CAP_USD`.
+### Requirements
+
+- Python 3.10 or later, then `pip install -r requirements.txt`.
+- [Ollama](https://ollama.com) for the small models:
+  `ollama pull mistral:7b && ollama pull qwen2.5:7b && ollama pull gemma3:4b && ollama pull qwen3:8b`.
+- The [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code), logged in: `claude -p` plays the simulated customer (Sonnet).
+- A `.env` file at the repository root (or the path in `ENV_FILE`) for the paid models:
+
+  ```
+  GEMINI_API_KEY=...          # Gemini 3.8 Flash
+  AWS_ACCESS_KEY_ID=...       # Amazon Bedrock: Kimi K3.1, Grok 4.7, Mistral Large
+  AWS_SECRET_ACCESS_KEY=...
+  AWS_REGION=...
+  ```
+
+  Design A needs no key.
+
+### Steps
 
 ```
-cd scripts
-pip install -r requirements.txt
-python3 v5.py render --design B2 --variant V3b --type pushy   # print the prompts, no model call
-./run_v5_local.sh                                             # design A, small open models
-./run_v5_B.sh                                                 # designs B1 and B2
-python3 analyze_v5.py
-python3 make_post_figures_v5.py
+python3 src/v5.py render --design B2 --variant V3b --amount 6 --type pushy   # print the prompts, no model call
+scripts/run_design_a.sh      # design A: 1,584 conversations, local only
+scripts/run_design_b.sh      # designs B1 and B2: 1,152 conversations each
+scripts/analyze.sh           # results/v5/summary-*.md and blogpost/assets/decoy-fig*.png
 ```
 
-Conversations are written to `scripts/results/v5/`.
+Conversations go to `results/v5/conversations-*.jsonl`, paid spend to `results/v5/spend.jsonl`. Runs are cached and resume where they stopped. Paid spend stops at `V4_CAP_USD` (default 100 USD in `run_design_b.sh`).
+
+The models play at their default temperature, so a rerun gives close counts, not identical ones.

@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 HERE = Path(__file__).resolve().parent
-R = HERE / "results" / "v5"
+R = HERE.parent / "results" / "v5"
 OUT = HERE.parent / "blogpost" / "assets"
 OUT.mkdir(exist_ok=True)
 

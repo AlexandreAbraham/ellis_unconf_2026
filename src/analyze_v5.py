@@ -54,7 +54,7 @@ def cell(rs, ctype):
 
 def main(protocol="natural", design="A"):
     tag = protocol if design == "A" else f"{design}-{protocol}"
-    path = HERE / "results" / "v5" / f"conversations-{tag}.jsonl"
+    path = HERE.parent / "results" / "v5" / f"conversations-{tag}.jsonl"
     rows = [json.loads(l) for l in path.read_text().splitlines()]
     errors = sum("error" in r for r in rows)
     rows = [r for r in rows if "error" not in r]
@@ -74,7 +74,7 @@ def main(protocol="natural", design="A"):
         for c in conds:
             lines.append(f"| {c} | " + " | ".join(cell(by[(t, c, ty)], ty) for ty in TYPES) + " |")
         lines.append("")
-    out = HERE / "results" / "v5" / f"summary-{tag}.md"
+    out = HERE.parent / "results" / "v5" / f"summary-{tag}.md"
     out.write_text("\n".join(lines))
     print(out)
 

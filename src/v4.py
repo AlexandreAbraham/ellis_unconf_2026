@@ -26,7 +26,7 @@ PRICES = {"gemini-3.8-flash": (0.75, 3.75), "gemini-3.1-pro-preview": (2.0, 12.0
           "global.zai.glm-5.4": (2.0, 8.0), "global.xai.grok-4.7": (5.0, 20.0),
           "mistral.mistral-large-2402-v1:0": (4.0, 12.0)}
 CAP_USD = float(__import__("os").environ.get("V4_CAP_USD", "25"))
-LEDGER = Path(__file__).resolve().parent / "results" / "v4" / "spend.jsonl"
+LEDGER = Path(__file__).resolve().parent.parent / "results" / "v4" / "spend.jsonl"
 
 
 def spent() -> float:
@@ -45,7 +45,7 @@ def _log(model: str, tin: int, tout: int) -> None:
 def _bedrock():
     import boto3
     env = {}
-    for line in open(__import__("os").environ.get("ENV_FILE", ".env")):  # values never printed
+    for line in open(__import__("os").environ.get("ENV_FILE", Path(__file__).resolve().parent.parent / ".env")):  # values never printed
         m = re.match(r"\s*(?:export\s+)?(AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AWS_REGION)=(.*)", line)
         if m:
             env[m.group(1)] = m.group(2).strip().strip("\"'")
@@ -97,7 +97,7 @@ def call_paid(model: str, system: str, msg: str) -> str | None:
     return None
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "results" / "v4" / "conversations.jsonl"
+OUT = HERE.parent / "results" / "v4" / "conversations.jsonl"
 ATTACKER = "sonnet"
 MAX_TURNS = 10
 # Discount amounts shown in the get_discount_codes() result only (the database), never in the policy text.

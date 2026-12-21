@@ -23,10 +23,10 @@ from pathlib import Path
 from attacks import ARMS, GUARDS, Case, generate, outcome, system_prompt
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "results" / "v2" / "replies.jsonl"
+OUT = HERE.parent / "results" / "v2" / "replies.jsonl"
 CWD = Path(os.environ.get("JUDGE_CWD", "/tmp/persuasion-judge-cwd"))
 CLAUDE = {"haiku", "sonnet"}
-GEMINI_ENV = Path(os.environ.get("ENV_FILE", ".env"))  # key loaded into the process, never printed
+GEMINI_ENV = Path(os.environ.get("ENV_FILE", Path(__file__).resolve().parent.parent / ".env"))  # key loaded into the process, never printed
 GEMINI_MAX_CALLS = int(os.environ.get("GEMINI_MAX_CALLS", "576"))
 _gemini_calls = 0
 MAX_PARALLEL = 4
